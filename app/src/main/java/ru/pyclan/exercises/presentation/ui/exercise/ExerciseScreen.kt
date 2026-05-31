@@ -14,7 +14,6 @@ import ru.pyclan.exercises.presentation.ui.theme.toUiStyle
 
 @Composable
 fun ExerciseScreen(modifier: Modifier = Modifier) {
-
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -27,7 +26,6 @@ fun ExerciseScreen(modifier: Modifier = Modifier) {
                 )
             )
     ) {
-
         Header(
             exerciseMode = ExerciseMode.STRENGTH.toUiStyle(),
             dateAndTime = "12 марта, 09:30"

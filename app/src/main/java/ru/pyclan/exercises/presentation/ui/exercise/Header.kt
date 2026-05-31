@@ -1,5 +1,7 @@
 package ru.pyclan.exercises.presentation.ui.exercise
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,15 +15,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import ru.pyclan.exercises.R
 import ru.pyclan.exercises.presentation.ui.icons.favoriteFilled
 import ru.pyclan.exercises.presentation.ui.icons.favoriteOutlined
@@ -33,7 +39,6 @@ fun Header(
     dateAndTime: String,
     modifier: Modifier = Modifier
 ) {
-
     CompositionLocalProvider(
         LocalContentColor provides Color.White
     ) {
@@ -44,12 +49,10 @@ fun Header(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-
             Icon(
                 painter = painterResource(exerciseMode.iconRes),
                 contentDescription = stringResource(exerciseMode.iconDescription)
             )
-
             Title(
                 title = stringResource(exerciseMode.titleRes),
                 dateAndTime = dateAndTime,
@@ -59,7 +62,7 @@ fun Header(
 
             Favorite(
                 isFavorite = isFavorite,
-                onClick = {
+                onFavoriteClick = {
                     isFavorite = !isFavorite
                 }
             )
@@ -77,12 +80,10 @@ private fun Title(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
         Text(
             text = title,
             fontWeight = FontWeight.Bold
         )
-
         Text(
             text = dateAndTime
         )
@@ -93,9 +94,15 @@ private fun Title(
 @Composable
 private fun Favorite(
     isFavorite: Boolean,
-    onClick: () -> Unit,
+    onFavoriteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val scale = remember {
+        Animatable(initialValue = 1f)
+    }
+
+    val coroutineScope = rememberCoroutineScope()
+
     val icon = if (isFavorite) {
         favoriteFilled
     } else {
@@ -103,13 +110,45 @@ private fun Favorite(
     }
 
     IconButton(
-        onClick = onClick,
+        onClick = {
+            coroutineScope.launch {
+                scale.snapTo(1f)
+
+                if (!isFavorite) {
+                    onFavoriteClick()
+
+                    scale.animateTo(
+                        targetValue = 1.3f,
+                        animationSpec = tween(durationMillis = 500)
+                    )
+
+                    scale.animateTo(
+                        targetValue = 1f,
+                        animationSpec = tween(durationMillis = 500)
+                    )
+                } else {
+                    scale.animateTo(
+                        targetValue = 0.7f,
+                        animationSpec = tween(durationMillis = 500)
+                    )
+
+                    onFavoriteClick()
+
+                    scale.animateTo(
+                        targetValue = 1f,
+                        animationSpec = tween(durationMillis = 500)
+                    )
+
+                }
+            }
+        },
         modifier = modifier
     ) {
         Icon(
             imageVector = icon,
             contentDescription = stringResource(R.string.favorite_ic_desc),
-            tint = Color.Red
+            tint = Color.Red,
+            modifier = Modifier.scale(scale.value)
         )
     }
 }
