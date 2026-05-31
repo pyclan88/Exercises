@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">Exercises</string>
+    <string name="strength">Strength</string>
+    <string name="strength_ic_desc">Strength Icon</string>
+    <string name="cardio">Cardio</string>
+    <string name="cardio_ic_desc">Cardio Icon</string>
+    <string name="yoga">Yoga</string>
+    <string name="yoga_ic_desc">Yoga Icon</string>
+    <string name="favorite_ic_desc">Favorite Icon</string>
 </resources>

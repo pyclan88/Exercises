@@ -1,0 +1,115 @@
+package ru.pyclan.exercises.presentation.ui.exercise
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import ru.pyclan.exercises.R
+import ru.pyclan.exercises.presentation.ui.icons.favoriteFilled
+import ru.pyclan.exercises.presentation.ui.icons.favoriteOutlined
+import ru.pyclan.exercises.presentation.ui.theme.ExerciseModeUiStyle
+
+@Composable
+fun Header(
+    exerciseMode: ExerciseModeUiStyle,
+    dateAndTime: String,
+    modifier: Modifier = Modifier
+) {
+
+    CompositionLocalProvider(
+        LocalContentColor provides Color.White
+    ) {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+
+            Icon(
+                painter = painterResource(exerciseMode.iconRes),
+                contentDescription = stringResource(exerciseMode.iconDescription)
+            )
+
+            Title(
+                title = stringResource(exerciseMode.titleRes),
+                dateAndTime = dateAndTime,
+            )
+
+            var isFavorite by rememberSaveable { mutableStateOf(false) }
+
+            Favorite(
+                isFavorite = isFavorite,
+                onClick = {
+                    isFavorite = !isFavorite
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun Title(
+    title: String,
+    dateAndTime: String,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            text = title,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            text = dateAndTime
+        )
+
+    }
+}
+
+@Composable
+private fun Favorite(
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val icon = if (isFavorite) {
+        favoriteFilled
+    } else {
+        favoriteOutlined
+    }
+
+    IconButton(
+        onClick = onClick,
+        modifier = modifier
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = stringResource(R.string.favorite_ic_desc),
+            tint = Color.Red
+        )
+    }
+}
