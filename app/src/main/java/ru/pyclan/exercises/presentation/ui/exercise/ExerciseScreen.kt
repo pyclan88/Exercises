@@ -1,5 +1,7 @@
 package ru.pyclan.exercises.presentation.ui.exercise
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,15 +20,26 @@ import ru.pyclan.exercises.domain.models.ExerciseMode
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimer
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimerViewModel
 import ru.pyclan.exercises.presentation.ui.exercise.timer.TimerControls
-import ru.pyclan.exercises.presentation.ui.theme.StrengthGradientEnd
-import ru.pyclan.exercises.presentation.ui.theme.StrengthGradientStart
 import ru.pyclan.exercises.presentation.ui.theme.toUiStyle
 
 @Composable
 fun ExerciseScreen(modifier: Modifier = Modifier) {
     val timerViewModel: ExerciseTimerViewModel = viewModel()
-
     val timerUiState by timerViewModel.timerState.collectAsStateWithLifecycle()
+
+    val modeUiStyle = ExerciseMode.STRENGTH.toUiStyle()
+
+    val gradientStart by animateColorAsState(
+        targetValue = modeUiStyle.gradientStart,
+        animationSpec = tween(durationMillis = 600),
+        label = "gradientStart",
+    )
+
+    val gradientEnd by animateColorAsState(
+        targetValue = modeUiStyle.gradientEnd,
+        animationSpec = tween(durationMillis = 600),
+        label = "gradientEnd",
+    )
 
     Column(
         modifier = modifier
@@ -34,15 +47,15 @@ fun ExerciseScreen(modifier: Modifier = Modifier) {
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        StrengthGradientStart,
-                        StrengthGradientEnd
+                        gradientStart,
+                        gradientEnd
                     )
                 )
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Header(
-            exerciseMode = ExerciseMode.STRENGTH.toUiStyle(),
+            exerciseMode = modeUiStyle,
             dateAndTime = "12 марта, 09:30"
         )
 

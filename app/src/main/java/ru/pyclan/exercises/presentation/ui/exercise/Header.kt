@@ -119,24 +119,24 @@ private fun Favorite(
 
                     scale.animateTo(
                         targetValue = 1.3f,
-                        animationSpec = tween(durationMillis = 500)
+                        animationSpec = tween(durationMillis = 150)
                     )
 
                     scale.animateTo(
                         targetValue = 1f,
-                        animationSpec = tween(durationMillis = 500)
+                        animationSpec = tween(durationMillis = 150)
                     )
                 } else {
                     scale.animateTo(
                         targetValue = 0.7f,
-                        animationSpec = tween(durationMillis = 500)
+                        animationSpec = tween(durationMillis = 150)
                     )
 
                     onFavoriteClick()
 
                     scale.animateTo(
                         targetValue = 1f,
-                        animationSpec = tween(durationMillis = 500)
+                        animationSpec = tween(durationMillis = 150)
                     )
 
                 }
