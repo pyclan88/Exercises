@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">Exercises</string>
+    <string name="strength">Силовые</string>
+    <string name="cardio">Кардио</string>
+    <string name="yoga">Йога</string>
+    <string name="yoga_ic_desc">Йога</string>
+    <string name="timer_ready">готово</string>
+    <string name="timer_remaining">осталось</string>
+    <string name="timer_paused">пауза</string>
+    <string name="timer_finished">готово</string>
+    <string name="strength_ic_desc">Силовые упражнения</string>
+    <string name="cardio_ic_desc">Кардио упражнения</string>
+    <string name="favorite_ic_desc">Favorite Icon</string>
+    <string name="timer_start_or_pause_ic_desc">Запустить или приостановить таймер</string>
+    <string name="timer_reset_ic_desc">Сбросить таймер</string>
+    <plurals name="exercise_sets">
+        <item quantity="one">%d подход</item>
+        <item quantity="few">%d подхода</item>
+        <item quantity="many">%d подходов</item>
+        <item quantity="other">%d подхода</item>
+    </plurals>
+    <plurals name="exercise_repetitions">
+        <item quantity="one">%d повторение</item>
+        <item quantity="few">%d повторения</item>
+        <item quantity="many">%d повторений</item>
+        <item quantity="other">%d повторения</item>
+    </plurals>
+    <string name="exercise_sets_repetitions">%1$s x %2$s</string>
 </resources>
