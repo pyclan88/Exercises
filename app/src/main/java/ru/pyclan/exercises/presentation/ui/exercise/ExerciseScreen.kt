@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -24,6 +27,7 @@ import ru.pyclan.exercises.domain.models.ExerciseMode
 import ru.pyclan.exercises.presentation.models.ExerciseItemUiState
 import ru.pyclan.exercises.presentation.models.ExerciseListUiState
 import ru.pyclan.exercises.presentation.ui.exercise.list.ExerciseList
+import ru.pyclan.exercises.presentation.ui.exercise.list.ExercisePreview
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimer
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimerViewModel
 import ru.pyclan.exercises.presentation.ui.exercise.timer.TimerControls
@@ -35,6 +39,8 @@ fun ExerciseScreen(modifier: Modifier = Modifier) {
     val timerUiState by timerViewModel.timerState.collectAsStateWithLifecycle()
 
     val modeUiStyle = ExerciseMode.STRENGTH.toUiStyle()
+
+    var selectedExercise by remember { mutableStateOf<ExerciseItemUiState?>(null) }
 
     val gradientStart by animateColorAsState(
         targetValue = modeUiStyle.gradientStart,
@@ -48,70 +54,86 @@ fun ExerciseScreen(modifier: Modifier = Modifier) {
         label = "gradientEnd",
     )
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        gradientStart,
-                        gradientEnd
-                    )
-                )
-            ),
-        horizontalAlignment = Alignment.CenterHorizontally
+    Box(
+        modifier = modifier.fillMaxSize()
     ) {
-        Header(
-            exerciseMode = modeUiStyle,
-            dateAndTime = "12 марта, 09:30"
-        )
-
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center,
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            gradientStart,
+                            gradientEnd
+                        )
+                    )
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ExerciseTimer(
-                timerUiState = timerUiState,
+            Header(
+                exerciseMode = modeUiStyle,
+                dateAndTime = "12 марта, 09:30"
             )
 
-            TimerControls(
-                status = timerUiState.status,
-                onStartOrPauseClick = timerViewModel::startOrPause,
-                onResetClick = timerViewModel::reset,
-                modifier = Modifier.offset(x = 150.dp)
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+            ) {
+                ExerciseTimer(
+                    timerUiState = timerUiState,
+                )
+
+                TimerControls(
+                    status = timerUiState.status,
+                    onStartOrPauseClick = timerViewModel::startOrPause,
+                    onResetClick = timerViewModel::reset,
+                    modifier = Modifier.offset(x = 150.dp)
+                )
+            }
+
+            HorizontalDivider(
+                modifier = Modifier.padding(
+                    horizontal = 16.dp,
+                    vertical = 12.dp,
+                ),
+                color = Color.White.copy(alpha = 0.25f),
+            )
+
+            ExerciseList(
+                uiState = ExerciseListUiState(
+                    exercises = listOf(
+                        ExerciseItemUiState(
+                            id = 1L,
+                            title = "Отжимания",
+                            sets = 3,
+                            repetitions = 10,
+                            completedSets = 1,
+                            thumbnailRes = R.drawable.exercise_push_ups,
+                        ),
+                        ExerciseItemUiState(
+                            id = 2L,
+                            title = "Приседания",
+                            sets = 4,
+                            repetitions = 12,
+                            completedSets = 2,
+                            thumbnailRes = R.drawable.exercise_squats,
+                        ),
+                    ),
+                ),
+                onThumbnailClick = { exercise ->
+                    selectedExercise = exercise
+                },
+                modifier = Modifier.weight(1f),
             )
         }
 
-        HorizontalDivider(
-            modifier = Modifier.padding(
-                horizontal = 16.dp,
-                vertical = 12.dp,
-            ),
-            color = Color.White.copy(alpha = 0.25f),
-        )
-
-        ExerciseList(
-            uiState = ExerciseListUiState(
-                exercises = listOf(
-                    ExerciseItemUiState(
-                        id = 1L,
-                        title = "Push-ups",
-                        sets = 3,
-                        repetitions = 10,
-                        completedSets = 1,
-                        thumbnailRes = R.drawable.ic_play,
-                    ),
-                    ExerciseItemUiState(
-                        id = 2L,
-                        title = "Squats",
-                        sets = 4,
-                        repetitions = 12,
-                        completedSets = 2,
-                        thumbnailRes = R.drawable.ic_pause,
-                    ),
-                ),
-            ),
-            modifier = Modifier.weight(1f),
-        )
+        selectedExercise?.let { exercise ->
+            ExercisePreview(
+                exercise = exercise,
+                onDismiss = {
+                    selectedExercise = null
+                },
+            )
+        }
     }
 }

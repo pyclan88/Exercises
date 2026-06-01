@@ -7,11 +7,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ru.pyclan.exercises.presentation.models.ExerciseItemUiState
 import ru.pyclan.exercises.presentation.models.ExerciseListUiState
 
 @Composable
 fun ExerciseList(
     uiState: ExerciseListUiState,
+    onThumbnailClick: (ExerciseItemUiState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -27,7 +29,10 @@ fun ExerciseList(
             key = { exercise -> exercise.id },
         ) { exercise ->
             ExerciseCard(
-                exercise = exercise
+                exercise = exercise,
+                onThumbnailClick = {
+                    onThumbnailClick(exercise)
+                },
             )
         }
     }
