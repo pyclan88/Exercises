@@ -8,15 +8,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import ru.pyclan.exercises.R
 import ru.pyclan.exercises.domain.models.ExerciseMode
+import ru.pyclan.exercises.presentation.models.ExerciseItemUiState
+import ru.pyclan.exercises.presentation.models.ExerciseListUiState
+import ru.pyclan.exercises.presentation.ui.exercise.list.ExerciseList
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimer
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimerViewModel
 import ru.pyclan.exercises.presentation.ui.exercise.timer.TimerControls
@@ -74,5 +81,37 @@ fun ExerciseScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier.offset(x = 150.dp)
             )
         }
+
+        HorizontalDivider(
+            modifier = Modifier.padding(
+                horizontal = 16.dp,
+                vertical = 12.dp,
+            ),
+            color = Color.White.copy(alpha = 0.25f),
+        )
+
+        ExerciseList(
+            uiState = ExerciseListUiState(
+                exercises = listOf(
+                    ExerciseItemUiState(
+                        id = 1L,
+                        title = "Push-ups",
+                        sets = 3,
+                        repetitions = 10,
+                        completedSets = 1,
+                        thumbnailRes = R.drawable.ic_play,
+                    ),
+                    ExerciseItemUiState(
+                        id = 2L,
+                        title = "Squats",
+                        sets = 4,
+                        repetitions = 12,
+                        completedSets = 2,
+                        thumbnailRes = R.drawable.ic_pause,
+                    ),
+                ),
+            ),
+            modifier = Modifier.weight(1f),
+        )
     }
 }
