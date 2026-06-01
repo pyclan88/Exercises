@@ -7,13 +7,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import ru.pyclan.exercises.domain.models.ExerciseMode
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimer
 import ru.pyclan.exercises.presentation.ui.exercise.timer.ExerciseTimerViewModel
@@ -24,9 +24,9 @@ import ru.pyclan.exercises.presentation.ui.theme.toUiStyle
 
 @Composable
 fun ExerciseScreen(modifier: Modifier = Modifier) {
-    val timerViewModel = remember { ExerciseTimerViewModel() }
+    val timerViewModel: ExerciseTimerViewModel = viewModel()
 
-    val timerUiState by timerViewModel.timerState.collectAsState()
+    val timerUiState by timerViewModel.timerState.collectAsStateWithLifecycle()
 
     Column(
         modifier = modifier
