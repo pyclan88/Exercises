@@ -7,4 +7,8 @@
     <string name="yoga">Йога</string>
     <string name="yoga_ic_desc">Йога</string>
     <string name="favorite_ic_desc">Favorite Icon</string>
+    <string name="timer_ready">готово</string>
+    <string name="timer_remaining">осталось</string>
+    <string name="timer_paused">пауза</string>
+    <string name="timer_finished">готово</string>
 </resources>
